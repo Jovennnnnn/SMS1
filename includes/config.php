@@ -157,6 +157,14 @@ function sendJSON(array $data) {
 }
 
 // ==========================
+// MOCEAN SMS SETTINGS
+// ==========================
+// You can override these in your environment or earlier in config if desired.
+if (!defined('MOCEAN_SENDER_NAME')) {
+    define('MOCEAN_SENDER_NAME', 'Smart Trashbin');
+}
+
+// ==========================
 // DATA HELPERS (FIXED FOR NEW SCHEMA)
 // ==========================
 

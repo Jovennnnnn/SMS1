@@ -8,8 +8,16 @@ if (!defined('MOCEAN_BEARER_TOKEN')) {
     define('MOCEAN_BEARER_TOKEN', 'apit-hedr4DNwoHcmaib1KABAIFOwZbUZgM2l-R3AJx');
 }
 
-function sms_send(string $to, string $message, string $from = 'SmartTrash'): array {
+function sms_send(string $to, string $message, string $from = null): array {
     $bearer_token = MOCEAN_BEARER_TOKEN;
+    // Resolve sender name: explicit param > config constant > fallback
+    if ($from === null) {
+        if (defined('MOCEAN_SENDER_NAME') && !empty(MOCEAN_SENDER_NAME)) {
+            $from = MOCEAN_SENDER_NAME;
+        } else {
+            $from = 'Smart Trashbin';
+        }
+    }
 
     if (empty($to) || empty($message)) {
         return ['success' => false, 'error' => 'Missing to or message'];
